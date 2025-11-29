@@ -1,4 +1,4 @@
-# Project Overview
+# Project Overview {#project-overview}
 
 You are building an application to compute financial scenarios to enable personal financial planning. Core functions include:
 
@@ -6,29 +6,1007 @@ You are building an application to compute financial scenarios to enable persona
 - Support various equity / option exercise scenarios and visualize financial horizons.
 - Explore and identify optimal planning patterns based on constraints (e.g. maximize yield after 5 years, minimize lifetime tax burden etc).
 
-## Coding Guidelines
+## Coding Guidelines {#coding-guidelines}
 
 - Use python 3.13.X for python and UV to manage python dependencies.
 - Use DRY principals and modular self-documenting code.
 - Use the PEP 8 style guide for python code.
 - Always use type hints.
-- Always use good practices when it comes to buolding modules, classes, functions.
+- Always use good practices when it comes to building modules, classes, functions.
 - Always keep AGENTS.md up to date with the latest status and plans.
 
-## Project Map
+## Tech Debt Cleanup {#tech-debt-cleanup}
+
+As phases are complete, delete duplicate infomration from AGENTS.md. As we implement phases and add files, scan the sections of @AGENTS.md and then replace code / inlined docs with references to files that contain the information.
+
+## Project Map {#project-map}
 
 This section has links to each file in project with a short blurb of what's responsibilities and functions are. Always keep a tree-view and list view up to date. The tree view shows us how the project is structured, and the list view shows us in more detail what each file is for.
 
-### Project Structure
+### Project Structure {#project-map-structure}
 
-TODO: replace this with the structure
+```text
+financial_calculator/
+├── main.py                    # Entry point for CLI application
+├── pyproject.toml            # Python project configuration and dependencies
+├── uv.lock                   # Locked dependency versions
+├── README.md                 # Project documentation
+├── AGENTS.md                 # This file - project status and planning
+├── RESEARCH.md               # Comprehensive tax research document (2025-2030)
+├── Equity_Valuation.md       # Prototype implementation (to be extracted)
+│
+├── src/
+│   └── financial_calculator/
+│       ├── __init__.py
+│       │
+│       ├── tax/              # Tax calculation modules
+│       │   ├── __init__.py
+│       │   ├── brackets.py   # Tax bracket definitions and data
+│       │   ├── federal.py    # Federal tax calculations
+│       │   ├── california.py # California tax calculations
+│       │   └── amt.py        # AMT calculations (federal & CA)
+│       │
+│       ├── equity/           # Equity type calculations
+│       │   ├── __init__.py
+│       │   ├── base.py       # Base equity class/interfaces
+│       │   ├── iso.py        # ISO tax calculations
+│       │   ├── nso.py        # NSO tax calculations
+│       │   ├── rsu.py        # RSU tax calculations
+│       │   └── vesting.py    # Vesting schedule calculations
+│       │
+│       ├── scenarios/        # Scenario modeling
+│       │   ├── __init__.py
+│       │   ├── models.py     # Scenario data models
+│       │   ├── calculator.py # Scenario orchestration
+│       │   └── optimizer.py  # Optimization algorithms (future)
+│       │
+│       ├── ui/               # User interface
+│       │   ├── __init__.py
+│       │   ├── input.py      # Input collection and validation
+│       │   ├── output.py     # Results presentation
+│       │   ├── cli.py        # CLI interface
+│       │   └── config.py     # Configuration file parsing
+│       │
+│       ├── api/              # Programmatic API
+│       │   ├── __init__.py
+│       │   ├── calculator.py # Main calculation API
+│       │   ├── sweep.py      # Parameter sweep execution
+│       │   └── optimizer.py  # Optimization API
+│       │
+│       ├── uncertainty/      # Uncertainty modeling
+│       │   ├── __init__.py
+│       │   ├── distributions.py # Distribution types
+│       │   ├── monte_carlo.py   # Monte Carlo simulation
+│       │   ├── sensitivity.py  # Sensitivity analysis
+│       │   └── risk_metrics.py  # Risk calculations
+│       │
+│       └── utils/            # Utilities
+│           ├── __init__.py
+│           ├── dates.py      # Date utilities
+│           └── validation.py # Input validation helpers
+│
+├── tests/                    # Test suite
+│   ├── __init__.py
+│   ├── test_tax/
+│   │   ├── test_federal.py
+│   │   ├── test_california.py
+│   │   └── test_amt.py
+│   ├── test_equity/
+│   │   ├── test_iso.py
+│   │   ├── test_nso.py
+│   │   ├── test_rsu.py
+│   │   └── test_vesting.py
+│   ├── test_scenarios/
+│   │   └── test_calculator.py
+│   └── fixtures/             # Test data fixtures
+│       └── sample_data.py
+│
+└── docs/                     # Documentation
+    ├── user_guide.md
+    ├── api_reference.md
+    └── examples/
+```
 
-### Files
+### Files {#project-map-files}
 
-TODO: replace this with a list of the files and what they're for
+- **main.py**: Entry point for the financial calculator CLI application. Currently a stub.
+
+- **pyproject.toml**: Python project configuration file managed by UV. Defines dependencies, Python version requirements, and project metadata.
+
+- **uv.lock**: Lock file generated by UV to ensure reproducible dependency installations.
+
+- **README.md**: Project documentation and user guide (currently minimal).
+
+- **AGENTS.md**: This file. Contains project overview, coding guidelines, project structure, file descriptions, and implementation plan. Should be kept up-to-date as the project evolves.
+
+- **RESEARCH.md**: Comprehensive research document covering:
+  - Strategic equity compensation planning for California startup employees (2025-2030)
+  - OBBBA (One Big Beautiful Bill Act) tax framework analysis
+  - Federal and California tax brackets for 2025
+  - AMT (Alternative Minimum Tax) mechanics and crossover point calculations
+  - QSBS (Qualified Small Business Stock) considerations
+  - Strategic scenarios: Early Bird, Conservative Vest, Cashless Trap
+  - Risk mitigation and liquidity management strategies
+
+- **Equity_Valuation.md**: Prototype implementation containing:
+  - Working Python code embedded in markdown (Jupyter-style)
+  - Core tax calculation functions (partially implemented)
+  - Basic support for ISOs, NSOs, and RSUs
+  - Tax bracket definitions (2023 only, with placeholders for 2025/2026)
+  - User input interface (basic)
+  - Scenario modeling (basic)
+  - **Status**: Prototype/proof-of-concept. Contains bugs, missing features, and needs significant refactoring before production use.
 
 ## Implementation Plan
 
 This section enumerates all the planned tasks, represented in a clear manner so that we can see the project roadmap.
 
-TODO: replace this with a phased todo list.
+### Phase 1: Project Structure and Foundation ✅ COMPLETE
+
+**Status**: Proper Python package structure established
+
+- [x] Create `src/financial_calculator/` package structure
+- [x] Set up proper `__init__.py` files
+- [x] Configure `pyproject.toml` with proper package metadata
+- [x] Set up test directory structure
+- [x] Create basic type definitions and data models
+- [x] Set up development dependencies (pytest, mypy, black, etc.)
+
+### Phase 2: Extract and Refactor Tax Calculation Engine ✅ COMPLETE
+
+**Status**: Tax calculation engine extracted and refactored with proper structure
+
+- [x] Extract tax bracket data into `tax/brackets.py`
+  - [x] Create data structures for tax brackets
+  - [x] Add 2025 tax brackets from RESEARCH.md (OBBBA)
+  - [x] Add 2023 tax brackets (baseline)
+  - [x] Create bracket loader/validator functions
+- [x] Extract and refactor `calculate_ordinary_income_tax()` → `tax/federal.py`
+  - [x] Fix tax bracket calculation bugs
+  - [x] Add proper type hints
+  - [x] Add error handling
+- [x] Extract and refactor `calculate_capital_gains_tax()` → `tax/federal.py`
+  - [x] Fix LTCG bracket stacking logic
+  - [x] Handle short-term vs long-term capital gains
+- [x] Extract and refactor AMT calculations → `tax/amt.py`
+  - [x] Federal AMT with OBBBA 50% phase-out rate (2025+)
+  - [x] California AMT (7% flat rate)
+  - [x] Fix exemption phase-out calculations
+- [x] Create `tax/california.py` for California-specific tax logic
+  - [x] Extract California tax calculations
+  - [x] Handle MHSA surcharge (1% over $1M) - included in brackets
+  - [x] Capital gains taxed as ordinary income
+
+### Phase 3: Extract and Refactor Equity Calculations ✅ COMPLETE
+
+**Status**: Equity calculations extracted and refactored with proper structure
+
+- [x] Create base equity classes/interfaces in `equity/base.py`
+  - [x] Define common equity interface (EquityCalculator abstract base class)
+  - [x] Shared tax calculation patterns (EquityCalculationResult dataclass)
+- [x] Extract and refactor `calculate_vested_shares()` → `equity/vesting.py`
+  - [x] Fix vesting calculation bugs (date handling, cliff periods)
+  - [x] Handle edge cases (leap years, month boundaries)
+- [x] Extract and refactor ISO calculations → `equity/iso.py`
+  - [x] Fix qualifying/disqualifying disposition logic
+  - [x] Fix AMT preference item calculations
+  - [x] Fix dual basis tracking
+- [x] Extract and refactor NSO calculations → `equity/nso.py`
+  - [x] Fix ordinary income recognition at exercise
+  - [x] Fix capital gains calculations
+- [x] Extract and refactor RSU calculations → `equity/rsu.py`
+  - [x] Fix vesting date vs sale date handling
+  - [x] Fix capital gains holding period logic
+
+### Phase 4: Implement OBBBA-Specific Features ✅ COMPLETE
+
+**Status**: OBBBA-specific features implemented
+
+- [x] Implement SALT deduction cap logic
+  - [x] $40,000 cap for individuals ($80k joint)
+  - [x] Phase-out at $500k MAGI
+  - [x] Integration with tax calculations (`tax/salt.py`)
+- [x] Update AMT calculations for OBBBA
+  - [x] 2025 exemption amounts ($88,100 single, $137,000 joint) - in brackets.py
+  - [x] Phase-out thresholds ($500k single, $1M joint) - in brackets.py
+  - [x] 50% phase-out rate (not 25%) - implemented in amt.py
+  - [ ] Update effective marginal rate calculations (future enhancement)
+- [x] Implement inflation adjustments
+  - [x] 4% for lower brackets (10%, 12%)
+  - [x] 2.3% for higher brackets (2026-2030)
+  - [x] Dynamic bracket calculation (`tax/inflation.py`)
+- [x] Add standard deduction handling
+  - [x] Federal standard deduction add-back for AMT (`tax/deductions.py`)
+  - [x] SALT deduction add-back for AMT
+  - [ ] California standard deduction (if applicable - may not be needed)
+
+### Phase 5: Implement AMT Crossover Point Calculator ✅ COMPLETE
+
+**Status**: AMT crossover point calculator implemented
+
+- [x] Design crossover point algorithm
+  - [x] Iterative solver for exemption phase-out (binary search)
+  - [x] Handle complex AMT calculations
+- [x] Implement `calculate_amt_crossover_point()` function
+  - [x] Input: salary, deductions, SALT paid, filing status, tax year
+  - [x] Output: maximum ISO spread without triggering AMT
+  - [x] Handle edge cases (already in AMT, phase-out range, etc.)
+
+### Phase 6: Implement QSBS Support ✅ COMPLETE
+
+**Status**: QSBS support implemented with eligibility checking and exclusion calculations
+
+- [x] Create QSBS eligibility checker
+  - [x] 5-year holding period tracking
+  - [x] C-Corporation validation
+  - [x] Gross assets < $50M check
+  - [x] Acquired at issuance validation
+- [x] Implement QSBS exclusion calculator
+  - [x] Federal: 100% exclusion up to $10M or 10x basis
+  - [x] California: No exclusion (taxed as ordinary income)
+  - [x] Clear communication of California gap (warning flag in results)
+- [x] Add Section 83(b) election tracking
+  - [x] Track election dates
+  - [x] Adjust holding period start dates (starts at election date)
+  - [x] Validate 30-day deadline
+- [x] Integrate with equity calculations
+  - [x] Added QSBS support to ISO calculator
+  - [x] QSBS information included in EquityCalculationResult
+- [ ] Add unit tests (Phase 13)
+
+### Phase 7: Refactor Scenario Modeling ✅ COMPLETE
+
+**Status**: Scenario modeling refactored and improved
+
+- [x] Extract scenario models → `scenarios/models.py`
+  - [x] Create data classes for scenarios
+  - [x] Type-safe scenario definitions
+- [x] Extract and refactor `model_scenarios()` → `scenarios/calculator.py`
+  - [x] Fix bugs (missing tax year handling, etc.)
+  - [x] Improve error handling
+  - [x] Add validation
+  - [x] Integrate AMT crossover point calculator
+- [x] Extract and refactor `run_multiple_scenarios()` → `scenarios/calculator.py`
+  - [x] Fix FMV scenario handling
+  - [x] Improve date interpolation
+  - [x] Add scenario comparison utilities (`compare_scenarios()`)
+- [x] Add scenario templates
+  - [x] "Early Bird" template (early exercise + 83(b))
+  - [x] "Conservative Vest" template
+  - [x] "Cashless Trap" template
+
+### Phase 8: Implement Uncertainty Modeling ✅ COMPLETE
+
+**Status**: Core uncertainty framework implemented and integrated into calculations
+
+- [x] Create `uncertainty/` module structure
+  - [x] `distributions.py`: Distribution classes (Normal, LogNormal, Uniform, Triangular, Custom)
+  - [x] `monte_carlo.py`: Monte Carlo simulation engine
+  - [x] `sensitivity.py`: Sensitivity analysis (Sobol indices, one-at-a-time)
+  - [x] `risk_metrics.py`: Risk calculations (VaR, CVaR, Sharpe ratio)
+- [ ] Integrate uncertainty into input parsing (Phase 9)
+  - [ ] Parse uncertainty specifications from config files
+  - [ ] Validate uncertainty parameters
+  - [ ] Support both point estimates and uncertainty
+- [x] Integrate uncertainty into calculations
+  - [x] Design uncertainty-aware tax calculation interface
+    - [x] Support probabilistic inputs (distributions, ranges) - `make_uncertain()` wrapper
+    - [x] Return probabilistic outputs with statistics - `UncertainValue` class
+    - [x] Add uncertainty propagation through tax calculations
+  - [x] Propagate uncertainty through equity calculations
+  - [ ] Handle correlated uncertainties (placeholder - future enhancement)
+  - [x] Support deterministic mode (point estimates only) - automatic fallback
+- [ ] Add uncertainty to outputs (Phase 9)
+  - [ ] Calculate confidence intervals
+  - [ ] Generate distribution statistics
+  - [ ] Include risk metrics in results
+- [x] Integrate uncertainty into scenario modeling
+  - [x] Support uncertain FMV scenarios - `calculate_scenario_with_uncertainty()`
+  - [x] Monte Carlo across scenarios
+  - [ ] Risk-adjusted scenario comparison (future enhancement)
+- [ ] Add visualization for uncertainty (Phase 12)
+  - [ ] Distribution plots
+  - [ ] Confidence interval bands
+  - [ ] Sensitivity tornado diagrams
+
+### Phase 9: Refactor User Interface ✅ COMPLETE
+
+**Status**: UI components extracted and CLI interface created
+
+- [x] Extract input validation → `ui/input.py`
+  - [x] Improve validation functions
+  - [x] Add better error messages
+  - [x] Support file-based input (JSON/YAML) - via `ui/config.py`
+- [x] Extract output formatting → `ui/output.py`
+  - [x] Improve results presentation
+  - [x] Add AMT insights formatting
+  - [x] Add scenario comparison tables
+  - [x] Support multiple output formats (text, JSON, CSV)
+- [x] Create CLI interface → `ui/cli.py`
+  - [x] Use argparse for CLI
+  - [x] Add interactive mode
+  - [x] Add batch mode (scenarios command)
+  - [x] Add configuration file support
+- [ ] Add uncertainty visualization to UI (Phase 12)
+  - [ ] Display confidence intervals in tables
+  - [ ] Show distribution plots
+  - [ ] Highlight high-risk scenarios
+- [ ] Add unit tests for UI components (Phase 13)
+
+### Phase 10: Multi-Year Horizon Modeling 📋 PLANNED
+
+**Status**: Not in prototype, needed for optimization
+
+- [ ] Design multi-year data models
+  - [ ] Track equity grants over time
+  - [ ] Track exercise/sale events
+  - [ ] Track cumulative tax burden
+- [ ] Implement equity refresh modeling
+  - [ ] Multiple grants over time
+  - [ ] Different vesting schedules
+  - [ ] Different strike prices
+- [ ] Implement cumulative tax tracking
+  - [ ] Year-over-year tax liability
+  - [ ] AMT credit carryforward
+  - [ ] Basis tracking
+- [ ] Integrate uncertainty into multi-year modeling
+  - [ ] Correlated uncertainties across years
+  - [ ] Time-varying uncertainty (volatility)
+  - [ ] Risk-adjusted multi-year optimization
+- [ ] Add unit tests
+
+### Phase 11: Optimization Algorithms 📋 PLANNED
+
+**Status**: Future enhancement
+
+- [ ] Design optimization framework
+  - [ ] Constraint definitions
+  - [ ] Objective functions
+  - [ ] Solver interface
+- [ ] Implement "maximize after-tax value" optimizer
+  - [ ] Given: equity grants, time horizon, constraints
+  - [ ] Find: optimal exercise/sale schedule
+- [ ] Implement "minimize lifetime tax" optimizer
+- [ ] Implement "maximize yield with liquidity constraints" optimizer
+- [ ] Add risk-adjusted optimization objectives
+  - [ ] Maximize expected value with risk constraints
+  - [ ] Minimize VaR/CVaR
+  - [ ] Maximize Sharpe ratio
+- [ ] Add visualization of optimization results with uncertainty
+- [ ] Add unit tests
+
+### Phase 12: Visualization and Reporting 📋 PLANNED
+
+**Status**: Future enhancement
+
+- [ ] Add charting library dependency (matplotlib/plotly)
+- [ ] Implement tax liability over time charts
+- [ ] Implement scenario comparison graphs
+- [ ] Implement AMT crossover point visualization with uncertainty bands
+- [ ] Implement net proceeds heatmaps with confidence intervals
+- [ ] Add uncertainty-specific visualizations
+  - [ ] Distribution plots for key outputs
+  - [ ] Sensitivity tornado diagrams
+  - [ ] Risk heatmaps (VaR/CVaR across scenarios)
+  - [ ] Correlation matrices for inputs
+- [ ] Add export capabilities (PDF reports, etc.) with uncertainty sections
+
+### Phase 13: Testing and Quality Assurance 📋 PLANNED
+
+**Status**: Ongoing
+
+- [ ] Achieve >80% test coverage
+- [ ] Add unit tests for tax calculations
+  - [ ] Federal tax calculations (ordinary income, capital gains)
+  - [ ] California tax calculations
+  - [ ] AMT calculations (federal and California)
+  - [ ] SALT deduction calculations
+  - [ ] Standard deduction calculations
+  - [ ] Inflation adjustments
+- [ ] Add unit tests for equity calculations
+  - [ ] Vesting calculations
+  - [ ] ISO calculations
+  - [ ] NSO calculations
+  - [ ] RSU calculations
+- [ ] Add unit tests for AMT crossover point calculator
+- [ ] Add integration tests
+- [ ] Add property-based tests for tax calculations
+- [ ] Validate against IRS/FTB publications
+- [ ] Add performance benchmarks
+- [ ] Set up CI/CD pipeline
+- [ ] Add tests for uncertainty calculations
+  - [ ] Validate Monte Carlo convergence
+  - [ ] Test distribution sampling
+  - [ ] Verify sensitivity analysis
+
+### Phase 14: Documentation 📋 PLANNED
+
+**Status**: Ongoing
+
+- [ ] Write comprehensive user guide
+- [ ] Create API reference documentation
+- [ ] Add example scenarios and walkthroughs
+- [ ] Document tax assumptions and limitations
+- [ ] Create FAQ
+- [ ] Add disclaimers about tax advice
+- [ ] Add developer documentation
+- [ ] Document uncertainty modeling approach
+  - [ ] How to specify uncertainty in inputs
+  - [ ] Interpreting uncertainty in outputs
+  - [ ] Best practices for uncertainty estimation
+  - [ ] Examples of uncertainty modeling
+
+### Phase 15: Data Maintenance 📋 PLANNED
+
+**Status**: Ongoing maintenance
+
+- [ ] Monitor IRS/FTB for 2025 tax bracket releases
+- [ ] Update tax brackets when official data available
+- [ ] Monitor for 2026-2030 bracket updates
+- [ ] Keep abreast of tax law changes
+- [ ] Validate calculations against official sources
+- [ ] Create update process/documentation
+
+## Current Status Summary
+
+**Prototype Exists**: Equity_Valuation.md contains working but incomplete Python code
+
+- ✅ Basic tax calculation logic (with bugs)
+- ✅ Basic equity type support (ISOs, NSOs, RSUs)
+- ✅ Basic vesting calculations (with bugs)
+- ✅ Basic scenario modeling (with bugs)
+- ❌ Missing OBBBA features
+- ❌ Missing QSBS support
+- ❌ Missing AMT crossover calculator
+- ❌ Missing proper project structure
+- ❌ Missing tests
+- ❌ Missing 2025/2026 tax brackets (using placeholders)
+- ❌ Missing uncertainty modeling (all calculations use point estimates)
+
+**Next Immediate Steps**:
+
+1. Set up proper Python package structure (Phase 1)
+2. Extract and fix tax calculation code (Phase 2)
+3. Extract and fix equity calculation code (Phase 3)
+4. Implement missing OBBBA features (Phase 4)
+
+## Key Technical Decisions
+
+1. **Package Structure**: Use `src/` layout for proper package distribution. All code in `src/financial_calculator/` with clear module separation.
+
+2. **Tax Year Handling**: Dynamic tax year selection based on transaction dates. Tax brackets stored in year-keyed dictionaries with proper inflation adjustments.
+
+3. **AMT Calculation**: Separate federal and California AMT calculations. OBBBA changes require 50% phase-out rate (not 25%), updated exemption amounts, and lower phase-out thresholds.
+
+4. **California Tax Treatment**: California capital gains taxed as ordinary income. MHSA surcharge (1%) applies over $1M. QSBS exclusion does NOT apply in California.
+
+5. **Equity Type Design**: Use base classes/interfaces for common patterns, but separate modules for each equity type to handle unique tax rules.
+
+6. **Scenario Modeling**: Support multiple future FMV scenarios with proper date interpolation. Support multi-year horizons for optimization.
+
+7. **Uncertainty Modeling**: All calculations must incorporate uncertainty. Inputs can be point estimates, ranges, or distributions. Outputs include confidence intervals, risk metrics, and sensitivity analysis. Monte Carlo simulation used for uncertainty propagation.
+
+## Interface Design
+
+The application needs to support three primary use cases, each requiring different interface approaches. **All calculations should incorporate uncertainty modeling** - inputs are estimates with uncertainty, and outputs should reflect this uncertainty through confidence intervals, distributions, and risk metrics.
+
+### Uncertainty Modeling Principles
+
+Every input parameter and calculation result should be treated as having uncertainty:
+
+1. **Input Uncertainty**: All inputs can be specified as:
+   - Point estimates (single values)
+   - Ranges (min, max, most likely)
+   - Distributions (normal, log-normal, uniform, custom)
+   - Confidence intervals
+
+2. **Propagation**: Uncertainty propagates through calculations:
+   - Tax brackets may change (legislative uncertainty)
+   - FMV estimates have valuation uncertainty
+   - Personal income may vary
+   - Exercise/sale timing affects tax year
+
+3. **Output Uncertainty**: All results include:
+   - Point estimates (mean/median)
+   - Confidence intervals (e.g., 5th, 25th, 75th, 95th percentiles)
+   - Probability distributions
+   - Risk metrics (VaR, CVaR)
+
+4. **Sensitivity Analysis**: Identify which uncertainties matter most:
+   - Which parameters drive outcome variance?
+   - What are the break-even points?
+   - What scenarios lead to worst/best cases?
+
+### Uncertainty-Aware Interfaces
+
+The application needs to support three primary use cases, each requiring different interface approaches:
+
+### Use Case 1: Single Calculation
+
+**Goal**: Run a calculation with a specific set of parameters.
+
+**Interfaces**:
+
+1. **Programmatic API**:
+```python
+from financial_calculator.api import Calculator
+from financial_calculator.scenarios import Scenario
+
+from financial_calculator.uncertainty import Distribution, Range
+
+scenario = Scenario(
+    equity_type="ISO",
+    grant_date="2025-01-01",
+    shares_granted=10000,
+    strike_price=0.50,
+    fmv_at_grant=0.50,  # Known at grant
+    vesting_start="2025-01-01",
+    vesting_years=4,
+    cliff_years=1,
+    vesting_frequency="monthly",
+    exercise_date="2027-06-01",
+    shares_to_exercise=5000,
+    sale_date="2028-06-01",
+    shares_to_sell=5000,
+    # Uncertainty in future valuations
+    fmv_at_exercise=Distribution.normal(mean=5.00, std=1.00),  # $5 ± uncertainty
+    fmv_at_sale=Distribution.lognormal(mean=10.00, std=2.00),  # $10 with log-normal uncertainty
+    annual_income=Range(min=180000, max=220000, most_likely=200000),
+    filing_status="Single",
+    deductions=10000,
+    # ... other parameters
+)
+
+calculator = Calculator()
+result = calculator.calculate(scenario, monte_carlo_samples=10000)
+
+# Results include uncertainty
+print(f"Net proceeds: ${result.net_proceeds.mean:,.2f}")
+print(f"  95% CI: ${result.net_proceeds.ci_95[0]:,.2f} - ${result.net_proceeds.ci_95[1]:,.2f}")
+print(f"  Risk (VaR 5%): ${result.net_proceeds.var_5:,.2f}")
+```
+
+2. **CLI**:
+```bash
+# Interactive mode
+financial-calculator calculate --interactive
+
+# From config file
+financial-calculator calculate --config scenario.yaml
+
+# From command line arguments
+financial-calculator calculate \
+  --equity-type ISO \
+  --grant-date 2025-01-01 \
+  --shares 10000 \
+  --strike-price 0.50 \
+  --exercise-date 2027-06-01 \
+  --sale-date 2028-06-01 \
+  --income 200000 \
+  --filing-status Single
+```
+
+3. **Configuration File** (YAML):
+```yaml
+equity:
+  type: ISO
+  grant_date: 2025-01-01
+  shares_granted: 10000
+  strike_price: 0.50
+  fmv_at_grant: 0.50
+
+vesting:
+  start_date: 2025-01-01
+  period_years: 4
+  cliff_years: 1
+  frequency: monthly
+
+scenario:
+  exercise_date: 2027-06-01
+  shares_to_exercise: 5000
+  sale_date: 2028-06-01
+  shares_to_sell: 5000
+
+valuation:
+  fmv_at_exercise: 5.00
+  fmv_at_sale: 10.00
+
+personal:
+  annual_income: 200000
+  filing_status: Single
+  deductions: 10000
+```
+
+### Use Case 2: Parameter Sweeps
+
+**Goal**: Run calculations over ranges of parameters to explore scenarios.
+
+**Interfaces**:
+
+1. **Programmatic API**:
+```python
+from financial_calculator.api import ParameterSweep
+from financial_calculator.scenarios import Scenario
+
+base_scenario = Scenario(...)  # Base parameters
+
+sweep = ParameterSweep(base_scenario)
+sweep.add_range("fmv_at_sale", start=5.0, end=20.0, step=2.5)
+sweep.add_range("exercise_date", 
+                start="2027-01-01", 
+                end="2028-12-31", 
+                step_months=3)
+sweep.add_range("shares_to_exercise", values=[2500, 5000, 7500, 10000])
+
+results = sweep.execute()
+results.to_csv("sweep_results.csv")
+results.plot_heatmap(x="fmv_at_sale", y="exercise_date", z="net_proceeds")
+```
+
+2. **CLI**:
+```bash
+financial-calculator sweep --config base_scenario.yaml \
+  --sweep fmv_at_sale:5.0:20.0:2.5 \
+  --sweep exercise_date:2027-01-01:2028-12-31:3months \
+  --sweep shares_to_exercise:2500,5000,7500,10000 \
+  --output sweep_results.csv \
+  --format csv
+```
+
+3. **Configuration File** (YAML):
+```yaml
+base_scenario:
+  equity:
+    type: ISO
+    # ... base parameters
+
+sweeps:
+  - parameter: fmv_at_sale
+    type: range
+    start: 5.0
+    end: 20.0
+    step: 2.5
+  
+  - parameter: exercise_date
+    type: date_range
+    start: 2027-01-01
+    end: 2028-12-31
+    step: 3months
+  
+  - parameter: shares_to_exercise
+    type: values
+    values: [2500, 5000, 7500, 10000]
+
+output:
+  format: csv
+  file: sweep_results.csv
+  include_columns: [fmv_at_sale, exercise_date, net_proceeds, total_tax]
+```
+
+**Parameter Types for Sweeps**:
+- **Range**: Numeric ranges** (e.g., FMV, income, shares)
+- **Date Range**: Date ranges with step (days, weeks, months, years)
+- **Values**: Discrete list of values
+- **Grid**: Cartesian product of multiple parameters
+- **Monte Carlo**: Random sampling from distributions
+
+### Use Case 3: Optimization
+
+**Goal**: Find optimal exercise/sale strategy for a specific objective.
+
+**Interfaces**:
+
+1. **Programmatic API**:
+```python
+from financial_calculator.api import Optimizer
+from financial_calculator.scenarios import Scenario, Constraints
+
+base_scenario = Scenario(...)
+
+constraints = Constraints(
+    max_liquidity_per_year=50000,  # Can't spend more than $50k/year
+    min_shares_to_hold=1000,        # Must hold at least 1000 shares
+    exercise_dates=["2027-06-01", "2028-06-01", "2029-06-01"],  # Fixed dates
+    risk_tolerance="moderate"       # Risk preference
+)
+
+optimizer = Optimizer(base_scenario, constraints)
+
+# Maximize net proceeds after 5 years
+result = optimizer.maximize(
+    objective="net_proceeds",
+    horizon_years=5,
+    method="genetic_algorithm"  # or "simulated_annealing", "gradient_descent"
+)
+
+print(f"Optimal strategy: {result.optimal_schedule}")
+print(f"Expected net proceeds: ${result.optimal_value:,.2f}")
+```
+
+2. **CLI**:
+```bash
+financial-calculator optimize \
+  --config base_scenario.yaml \
+  --objective maximize_net_proceeds \
+  --horizon 5 \
+  --constraints constraints.yaml \
+  --method genetic_algorithm \
+  --output optimal_strategy.json
+```
+
+3. **Configuration File** (YAML):
+```yaml
+base_scenario:
+  # ... base parameters
+
+optimization:
+  objective: maximize_net_proceeds  # or minimize_tax, maximize_yield
+  horizon_years: 5
+  method: genetic_algorithm
+
+constraints:
+  liquidity:
+    max_per_year: 50000
+    max_total: 200000
+  
+  shares:
+    min_to_hold: 1000
+    max_to_exercise_per_year: 10000
+  
+  dates:
+    exercise_dates:  # Fixed dates or allow any
+      - 2027-06-01
+      - 2028-06-01
+      - 2029-06-01
+    sale_dates: any  # Allow any date
+  
+  risk:
+    tolerance: moderate  # conservative, moderate, aggressive
+    max_capital_at_risk: 100000
+
+output:
+  format: json
+  file: optimal_strategy.json
+  include_analysis: true
+```
+
+**Optimization Objectives**:
+- `maximize_net_proceeds`: Maximize after-tax proceeds at horizon
+- `minimize_tax_burden`: Minimize total tax paid
+- `maximize_yield`: Maximize return on invested capital
+- `minimize_amt_risk`: Minimize AMT exposure
+- `maximize_qsbs_eligibility`: Maximize QSBS-qualified shares
+
+**Optimization Methods**:
+- **Genetic Algorithm**: Good for discrete decision spaces (which dates, how many shares)
+- **Simulated Annealing**: Good for continuous parameters (exact dates, FMV)
+- **Gradient Descent**: For smooth objective functions
+- **Grid Search**: Exhaustive search over parameter grid (small spaces only)
+- **Monte Carlo**: Random sampling with filtering
+
+### Configuration File Schema
+
+All three use cases share a common configuration schema:
+
+```yaml
+# Core equity grant information
+equity:
+  type: ISO | NSO | RSU
+  grant_date: YYYY-MM-DD
+  shares_granted: integer
+  strike_price: float  # For ISOs/NSOs only
+  fmv_at_grant: float
+
+# Vesting schedule
+vesting:
+  start_date: YYYY-MM-DD
+  period_years: integer
+  cliff_years: integer
+  frequency: monthly | quarterly | annual
+
+# Valuation assumptions (with uncertainty)
+valuation:
+  current_fmv: 
+    value: float  # Point estimate
+    uncertainty:  # Optional uncertainty specification
+      type: normal | lognormal | uniform | range
+      std: float  # For normal/lognormal
+      min: float  # For uniform/range
+      max: float  # For uniform/range
+      confidence: float  # Confidence level (e.g., 0.95)
+  
+  future_scenarios:  # Optional: multiple FMV scenarios with uncertainty
+    - date: YYYY-MM-DD
+      fmv:
+        value: float
+        uncertainty:
+          type: lognormal
+          std: float
+    - date: YYYY-MM-DD
+      fmv:
+        value: float
+        uncertainty:
+          type: lognormal
+          std: float
+  
+  # Or use interpolation model with uncertainty
+  model: 
+    type: linear | exponential | custom
+    uncertainty:  # Model parameter uncertainty
+      growth_rate_std: float
+      volatility: float
+
+# Personal financial information (with uncertainty)
+personal:
+  annual_income:
+    value: float
+    uncertainty:  # Income may vary year-to-year
+      type: normal | range
+      std: float  # For normal
+      min: float  # For range
+      max: float  # For range
+  
+  filing_status: Single | MarriedFilingJointly | HeadOfHousehold
+  deductions:
+    value: float
+    uncertainty:  # Deductions may vary
+      type: range
+      min: float
+      max: float
+  
+  salt_deduction: float  # Optional: override
+  state: CA  # For state-specific calculations
+
+# Exercise/sale scenario (for single calculation)
+scenario:
+  exercise_date: YYYY-MM-DD  # For ISOs/NSOs
+  shares_to_exercise: integer
+  sale_date: YYYY-MM-DD
+  shares_to_sell: integer
+  fmv_at_exercise: float  # Optional: override valuation
+  fmv_at_sale: float      # Optional: override valuation
+
+# Equity-specific options
+iso_options:
+  disposition_type: qualifying | disqualifying | auto
+  early_exercise: boolean
+  section_83b_election: boolean
+  election_date: YYYY-MM-DD  # If 83(b) made
+
+nso_options:
+  section_83b_election: boolean
+  election_date: YYYY-MM-DD
+
+rsu_options:
+  # RSUs have fewer options
+  pass
+
+# QSBS eligibility (if applicable)
+qsbs:
+  eligible: boolean
+  c_corp: boolean
+  gross_assets_under_50m: boolean
+  acquired_at_issuance: boolean
+
+# Advanced tax options
+tax_options:
+  salt_cap: 40000  # Override default
+  amt_exemption_override: null  # Use default unless specified
+  state_residency: CA
+```
+
+### Output Formats
+
+All interfaces support multiple output formats, with uncertainty information included:
+
+1. **Human-readable** (default for CLI):
+   - Formatted tables with confidence intervals
+   - Summary statistics (mean, median, percentiles)
+   - AMT insights with risk assessment
+   - Recommendations with confidence levels
+   - Sensitivity analysis highlights
+
+2. **JSON** (for programmatic use):
+   - Structured data with uncertainty distributions
+   - Complete scenario parameters
+   - All calculated values with statistics:
+     - Point estimates (mean, median, mode)
+     - Confidence intervals (5th, 25th, 75th, 95th percentiles)
+     - Risk metrics (VaR, CVaR, standard deviation)
+     - Full distribution data (for plotting)
+   - Metadata (sample size, convergence info)
+
+3. **CSV** (for sweeps and analysis):
+   - One row per scenario
+   - All parameters and results
+   - Uncertainty columns (mean, std, ci_lower, ci_upper, var_5)
+   - Easy to import into Excel/Python for further analysis
+
+4. **HTML/PDF** (for reports):
+   - Formatted reports with uncertainty visualizations
+   - Charts: distributions, confidence intervals, sensitivity plots
+   - Executive summaries with risk-adjusted metrics
+   - Scenario comparison with uncertainty bands
+
+### Uncertainty Implementation Details
+
+**Monte Carlo Simulation**:
+- Default: 10,000 samples for single calculations
+- Configurable sample size (balance accuracy vs. performance)
+- Convergence checking (ensure sufficient samples)
+- Variance reduction techniques (importance sampling, control variates)
+
+**Distribution Types**:
+- **Normal**: For symmetric uncertainties (income, deductions)
+- **Log-normal**: For positive values with multiplicative uncertainty (FMV, stock prices)
+- **Uniform**: For bounded ranges with no preference
+- **Triangular**: For ranges with most-likely value
+- **Custom**: User-defined distributions
+
+**Correlation Modeling**:
+- FMV at different dates may be correlated
+- Income and deductions may be correlated
+- Tax brackets may change together (legislative correlation)
+
+**Sensitivity Analysis**:
+- Automatic calculation of which inputs drive output variance
+- Sobol indices for global sensitivity
+- One-at-a-time sensitivity for quick checks
+- Break-even analysis (what FMV makes strategy break even?)
+
+**Risk Metrics**:
+- **VaR (Value at Risk)**: 5th percentile (worst 5% of outcomes)
+- **CVaR (Conditional VaR)**: Expected value in worst 5%
+- **Standard Deviation**: Measure of spread
+- **Sharpe Ratio**: Risk-adjusted return (if applicable)
+
+### Implementation Notes
+
+- **Validation**: All inputs validated before calculation, including uncertainty specifications
+- **Error Handling**: Clear error messages for invalid configurations and uncertainty bounds
+- **Performance**: Sweeps and optimization can be parallelized; Monte Carlo uses multiprocessing
+- **Caching**: Tax bracket lookups and common calculations cached; uncertainty samples can be cached
+- **Extensibility**: Plugin system for custom optimization methods and distribution types
+- **Reproducibility**: All calculations include seed/version info; Monte Carlo uses seeded RNG
+- **Convergence**: Automatic convergence checking for Monte Carlo; adaptive sampling for optimization
+
+## Research Insights to Implement
+
+Based on RESEARCH.md, the following insights should guide implementation:
+
+1. **Early Exercise Strategy**: For new grants, early exercise with 83(b) election is often optimal, especially for QSBS eligibility. Calculator should highlight this.
+
+2. **AMT Crossover Point**: Critical for ISO holders. Must calculate maximum spread that can be exercised without triggering AMT. This is a key differentiator.
+
+3. **California Tax Impact**: State taxes consume ~13.3% of gains, significantly impacting net proceeds. Must be clearly communicated.
+
+4. **SALT Deduction Phase-Out**: The $40k SALT cap phases out at $500k MAGI, creating a "deduction cliff" that increases effective marginal rates. Must be modeled.
+
+5. **QSBS California Gap**: Federal QSBS exclusion doesn't apply in California - this must be clearly communicated to users with warnings.
+
+6. **OBBBA AMT Changes**: The 50% phase-out rate (vs 25%) makes AMT much more likely for high earners. Effective marginal rate can reach 42% in the danger zone.
+
+## Next Steps
+
+1. **Immediate (Week 1-2)**: Set up project structure, extract tax bracket data, create basic package layout
+2. **Short-term (Week 3-6)**: Extract and fix tax calculation functions, add unit tests, implement OBBBA features, begin uncertainty modeling
+3. **Medium-term (Week 7-12)**: Extract equity calculations, implement AMT crossover calculator, add QSBS support, complete uncertainty integration
+4. **Long-term (Month 4+)**: Multi-year modeling, optimization algorithms, visualization, documentation
+
+## Phase Dependencies
+
+**Critical Path**:
+- Phase 1 → Phase 2 → Phase 3 (foundation must be built first)
+- Phase 2 → Phase 4 (OBBBA features depend on tax engine)
+- Phase 2 → Phase 5 (AMT crossover depends on tax engine)
+- Phase 3 → Phase 6 (QSBS depends on equity calculations)
+- Phase 2 + Phase 3 → Phase 7 (scenarios need both tax and equity)
+- Phase 7 → Phase 8 (uncertainty integrates with scenarios)
+- Phase 8 → Phase 9 (UI needs uncertainty support)
+- Phase 7 + Phase 8 → Phase 10 (multi-year needs scenarios + uncertainty)
+- Phase 10 → Phase 11 (optimization needs multi-year modeling)
+
+**Can be done in parallel**:
+- Phase 4, 5, 6 can be done in parallel after Phase 2/3
+- Phase 8 can begin early (uncertainty framework independent)
+- Phase 12, 13, 14, 15 are ongoing and can proceed in parallel

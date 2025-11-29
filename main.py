@@ -1,6 +1,6 @@
-def main():
-    print("Hello from financial-calculator!")
+"""Entry point for the financial calculator CLI application."""
 
+from financial_calculator.ui.cli import main
 
 if __name__ == "__main__":
-    main()
+    exit(main())
