@@ -1,0 +1,44 @@
+# --- Python Core ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Distribution / Packaging ---
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# --- Virtual Environments ---
+# Common names for virtual envs
+venv/
+.venv/
+env/
+ENV/
+
+# --- Unit Tests & Coverage ---
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# --- Type Checking ---
+.mypy_cache/
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints
+
+# --- IDE & Editor Settings ---
+# VS Code
+.vscode/
+# PyCharm / IntelliJ
+.idea/
+# Mac OS
+.DS_Store
+
+# --- Logs ---
+*.log
+
+# --- Environment Variables (Security) ---
+# NEVER commit secrets to git
+.env
