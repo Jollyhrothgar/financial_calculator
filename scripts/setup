@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Setup script - installs dependencies and sets up the project
+
+set -e
+
+echo "🚀 Setting up Financial Calculator..."
+echo ""
+
+# Check if uv is installed
+if ! command -v uv &> /dev/null; then
+    echo "📦 Installing UV..."
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    export PATH="$HOME/.cargo/bin:$PATH"
+fi
+
+# Install dependencies
+echo "📦 Installing dependencies..."
+uv sync
+
+echo ""
+echo "✅ Setup complete!"
+echo ""
+echo "Next steps:"
+echo "  ./script/test          - Run tests"
+echo "  ./script/calculate      - Run a calculation"
+echo "  ./script/interactive    - Interactive mode"
+

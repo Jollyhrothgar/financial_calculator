@@ -1,80 +1,78 @@
-"""Inflation adjustments for tax brackets (OBBBA 2026-2030)."""
+"""Inflation adjustments for tax brackets (2026-2030)."""
 
 from financial_calculator.tax.brackets import (
-    FederalTaxBrackets,
+    CALIFORNIA_TAX_BRACKETS_2025,
     FEDERAL_TAX_BRACKETS_2025,
+    CaliforniaTaxBrackets,
+    FederalTaxBrackets,
 )
 
 
-def apply_inflation_adjustment(
-    base_brackets: FederalTaxBrackets,
-    year: int,
-) -> FederalTaxBrackets:
-    """Apply OBBBA inflation adjustments to tax brackets.
+def get_federal_brackets_with_inflation(year: int) -> FederalTaxBrackets:
+    """Get federal tax brackets with inflation adjustments for 2026-2030.
 
-    OBBBA mandates:
-    - 4% inflation adjustment for bottom two brackets (10%, 12%) for 2026-2030
-    - 2.3% inflation adjustment for higher brackets (2026-2030)
+    Applies inflation adjustments:
+    - 4% for lower brackets (10%, 12%)
+    - 2.3% for higher brackets (22%+)
 
     Args:
-        base_brackets: Base brackets (typically 2025)
-        year: Target year (2026-2030)
+        year: Tax year (2026-2030)
 
     Returns:
-        Adjusted tax brackets for the target year
+        Inflation-adjusted federal tax brackets
 
     Raises:
-        ValueError: If year is not in the valid range (2026-2030)
+        ValueError: If year is outside 2026-2030 range
     """
-    if year < 2026 or year > 2030:
-        raise ValueError(f"Inflation adjustments only apply to years 2026-2030, got {year}")
+    if not (2026 <= year <= 2030):
+        raise ValueError(f"Inflation adjustments only available for 2026-2030, got {year}")
 
-    years_from_base = year - 2025
+    base_year = 2025
+    years_from_base = year - base_year
 
-    # Calculate cumulative inflation factors
+    # Get base brackets
+    base_brackets = FEDERAL_TAX_BRACKETS_2025
+
+    # Calculate inflation factors
     # Lower brackets: 4% per year
-    lower_bracket_factor = (1.04) ** years_from_base
-
+    lower_inflation_factor = (1.04) ** years_from_base
     # Higher brackets: 2.3% per year
-    higher_bracket_factor = (1.023) ** years_from_base
+    higher_inflation_factor = (1.023) ** years_from_base
 
-    # Create a copy of the base brackets
+    # Apply inflation to brackets
+    # AMT brackets are a dict, need to copy properly
+    import copy
+
+    amt_copy = copy.deepcopy(base_brackets["amt"])
+
     adjusted_brackets: FederalTaxBrackets = {
         "ordinary_income": {},
         "long_term_capital_gains": {},
-        "amt": base_brackets["amt"].copy(),  # AMT brackets don't change
+        "amt": amt_copy,
     }
 
     # Adjust ordinary income brackets
     for filing_status, brackets in base_brackets["ordinary_income"].items():
         adjusted_brackets["ordinary_income"][filing_status] = []
         for bracket in brackets:
-            min_income = bracket["min_income"]
-            max_income = bracket["max_income"]
+            # Determine which inflation factor to use based on rate
             rate = bracket["rate"]
+            if rate <= 0.12:  # 10% or 12% brackets
+                inflation_factor = lower_inflation_factor
+            else:  # 22%+ brackets
+                inflation_factor = higher_inflation_factor
 
-            # Determine which inflation factor to use
-            # 10% and 12% brackets use 4%, others use 2.3%
-            if rate <= 0.12:
-                factor = lower_bracket_factor
+            # Adjust income thresholds
+            min_income = bracket["min_income"] * inflation_factor
+            if bracket["max_income"] is not None and bracket["max_income"] != float("inf"):
+                max_income = bracket["max_income"] * inflation_factor
             else:
-                factor = higher_bracket_factor
-
-            # Adjust bracket thresholds (but not the first bracket which starts at 0)
-            if min_income > 0:
-                adjusted_min = round(min_income * factor)
-            else:
-                adjusted_min = 0.0
-
-            if max_income != float("inf"):
-                adjusted_max = round(max_income * factor)
-            else:
-                adjusted_max = float("inf")
+                max_income = bracket["max_income"]
 
             adjusted_brackets["ordinary_income"][filing_status].append(
                 {
-                    "min_income": adjusted_min,
-                    "max_income": adjusted_max,
+                    "min_income": min_income,
+                    "max_income": max_income,
                     "rate": rate,
                 }
             )
@@ -83,27 +81,20 @@ def apply_inflation_adjustment(
     for filing_status, brackets in base_brackets["long_term_capital_gains"].items():
         adjusted_brackets["long_term_capital_gains"][filing_status] = []
         for bracket in brackets:
-            min_income = bracket["min_income"]
-            max_income = bracket["max_income"]
-            rate = bracket["rate"]
-
             # LTCG brackets use 2.3% adjustment (they're higher brackets)
-            factor = higher_bracket_factor
+            inflation_factor = higher_inflation_factor
 
-            if min_income > 0:
-                adjusted_min = round(min_income * factor)
+            # Adjust income thresholds
+            min_income = bracket["min_income"] * inflation_factor
+            if bracket["max_income"] is not None and bracket["max_income"] != float("inf"):
+                max_income = bracket["max_income"] * inflation_factor
             else:
-                adjusted_min = 0.0
-
-            if max_income != float("inf"):
-                adjusted_max = round(max_income * factor)
-            else:
-                adjusted_max = float("inf")
+                max_income = bracket["max_income"]
 
             adjusted_brackets["long_term_capital_gains"][filing_status].append(
                 {
-                    "min_income": adjusted_min,
-                    "max_income": adjusted_max,
+                    "min_income": min_income,
+                    "max_income": max_income,
                     "rate": rate,
                 }
             )
@@ -111,21 +102,64 @@ def apply_inflation_adjustment(
     return adjusted_brackets
 
 
-def get_federal_brackets_with_inflation(year: int) -> FederalTaxBrackets:
-    """Get federal tax brackets for a year, applying inflation adjustments if needed.
+def get_california_brackets_with_inflation(year: int) -> CaliforniaTaxBrackets:
+    """Get California tax brackets with inflation adjustments for 2026-2030.
+
+    Applies inflation adjustments:
+    - 4% for lower brackets
+    - 2.3% for higher brackets
 
     Args:
-        year: Tax year
+        year: Tax year (2026-2030)
 
     Returns:
-        Federal tax brackets for the year
+        Inflation-adjusted California tax brackets
 
     Raises:
-        ValueError: If brackets are not available for the year
+        ValueError: If year is outside 2026-2030 range
     """
-    if year == 2025:
-        return FEDERAL_TAX_BRACKETS_2025
-    elif 2026 <= year <= 2030:
-        return apply_inflation_adjustment(FEDERAL_TAX_BRACKETS_2025, year)
-    else:
-        raise ValueError(f"Federal tax brackets for year {year} are not available.")
+    if not (2026 <= year <= 2030):
+        raise ValueError(f"Inflation adjustments only available for 2026-2030, got {year}")
+
+    base_year = 2025
+    years_from_base = year - base_year
+
+    # Get base brackets
+    base_brackets = CALIFORNIA_TAX_BRACKETS_2025
+
+    # Calculate inflation factors
+    # Lower brackets: 4% per year
+    lower_inflation_factor = (1.04) ** years_from_base
+    # Higher brackets: 2.3% per year
+    higher_inflation_factor = (1.023) ** years_from_base
+
+    # Apply inflation to brackets
+    # Structure: {"ordinary_income": {"Single": [...], ...}, "amt": {...}}
+    adjusted_brackets: CaliforniaTaxBrackets = {
+        "ordinary_income": {},
+        "amt": base_brackets["amt"].copy() if "amt" in base_brackets else {},
+    }
+
+    # Adjust ordinary income brackets
+    for filing_status, brackets in base_brackets["ordinary_income"].items():
+        adjusted_brackets["ordinary_income"][filing_status] = []
+        for bracket in brackets:
+            # bracket is a dict with min_income, max_income, rate
+            adjusted_bracket = bracket.copy()
+            # Determine which inflation factor to use based on rate
+            rate = bracket["rate"]
+            if rate <= 0.08:  # Lower brackets (1%, 2%, 4%, 6%, 8%)
+                inflation_factor = lower_inflation_factor
+            else:  # Higher brackets (9.3%+)
+                inflation_factor = higher_inflation_factor
+
+            # Adjust income thresholds
+            adjusted_bracket["min_income"] = bracket["min_income"] * inflation_factor
+            if bracket["max_income"] is not None and bracket["max_income"] != float("inf"):
+                adjusted_bracket["max_income"] = bracket["max_income"] * inflation_factor
+            else:
+                adjusted_bracket["max_income"] = bracket["max_income"]
+
+            adjusted_brackets["ordinary_income"][filing_status].append(adjusted_bracket)
+
+    return adjusted_brackets

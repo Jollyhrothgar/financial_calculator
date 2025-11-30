@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Scenarios script - runs multiple FMV scenarios
+
+set -e
+
+if [ $# -eq 0 ]; then
+    echo "❌ Error: Config file required"
+    echo ""
+    echo "Usage:"
+    echo "  ./script/scenarios <config.yaml>"
+    echo ""
+    echo "The config file should include 'future_fmv_scenarios' section."
+    echo "See docs/examples/multiple_fmv_scenarios.yaml for an example."
+    exit 1
+fi
+
+CONFIG_FILE="$1"
+shift
+
+echo "📈 Calculating multiple scenarios from: $CONFIG_FILE"
+echo ""
+
+uv run python main.py scenarios --config "$CONFIG_FILE" "$@"
+

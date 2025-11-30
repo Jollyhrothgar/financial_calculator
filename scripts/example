@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Example script - runs an example calculation
+
+set -e
+
+EXAMPLE_FILE="${1:-docs/examples/basic_iso_scenario.yaml}"
+
+if [ ! -f "$EXAMPLE_FILE" ]; then
+    echo "❌ Error: Example file not found: $EXAMPLE_FILE"
+    echo ""
+    echo "Available examples:"
+    ls -1 docs/examples/*.yaml 2>/dev/null || echo "  (none found)"
+    exit 1
+fi
+
+echo "📚 Running example: $EXAMPLE_FILE"
+echo ""
+
+"$(dirname "$0")/calculate" "$EXAMPLE_FILE"
+

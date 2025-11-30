@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Interactive script - runs the calculator in interactive mode
+
+set -e
+
+echo "💬 Financial Calculator - Interactive Mode"
+echo ""
+
+uv run python main.py interactive "$@"
+

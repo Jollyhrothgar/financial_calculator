@@ -96,12 +96,14 @@ def calculate_scenario_with_uncertainty(
                 shares_to_exercise=base_scenario.exercise.shares_to_exercise,
                 sale_date=base_scenario.exercise.sale_date,
                 shares_to_sell=base_scenario.exercise.shares_to_sell,
-                fmv_at_exercise=fmv_at_exercise
-                if fmv_at_exercise is not None
-                else base_scenario.exercise.fmv_at_exercise,
-                fmv_at_sale=fmv_at_sale
-                if fmv_at_sale is not None
-                else base_scenario.exercise.fmv_at_sale,
+                fmv_at_exercise=(
+                    fmv_at_exercise
+                    if fmv_at_exercise is not None
+                    else base_scenario.exercise.fmv_at_exercise
+                ),
+                fmv_at_sale=(
+                    fmv_at_sale if fmv_at_sale is not None else base_scenario.exercise.fmv_at_sale
+                ),
             ),
             personal=PersonalInfo(
                 annual_income=annual_income

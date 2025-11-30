@@ -329,6 +329,11 @@ def get_california_brackets(year: int) -> CaliforniaTaxBrackets:
     Raises:
         ValueError: If brackets are not available for the year
     """
+    # Use inflation-adjusted brackets for 2026-2030
+    if 2026 <= year <= 2030:
+        from financial_calculator.tax.inflation import get_california_brackets_with_inflation
+        return get_california_brackets_with_inflation(year)
+
     brackets = {
         2023: CALIFORNIA_TAX_BRACKETS_2023,
         2025: CALIFORNIA_TAX_BRACKETS_2025,

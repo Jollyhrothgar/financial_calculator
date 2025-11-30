@@ -65,7 +65,19 @@ class ISOCalculator(EquityCalculator):
             exercise_date,
         )
 
-        exercisable_shares = min(shares_to_exercise, vested_shares_at_exercise)
+        # For early exercise with 83(b) election, allow exercising unvested shares
+        # Early exercise is allowed if 83(b) election is made and exercise is before cliff ends
+        from datetime import timedelta
+        cliff_end_date = vesting_start.replace(year=vesting_start.year + cliff_years)
+        if (
+            section_83b_election
+            and exercise_date < cliff_end_date
+            and vested_shares_at_exercise == 0
+        ):
+            # Early exercise allowed - can exercise all shares even if not vested
+            exercisable_shares = shares_to_exercise
+        else:
+            exercisable_shares = min(shares_to_exercise, vested_shares_at_exercise)
 
         if exercisable_shares == 0:
             raise ValueError("No shares are vested or exercisable by the proposed exercise date.")

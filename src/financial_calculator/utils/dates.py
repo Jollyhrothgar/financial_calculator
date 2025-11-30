@@ -16,10 +16,11 @@ def parse_date(date_str: Union[str, date, datetime]) -> date:
     Raises:
         ValueError: If date string cannot be parsed
     """
-    if isinstance(date_str, date):
-        return date_str
+    # Check datetime first since datetime is a subclass of date
     if isinstance(date_str, datetime):
         return date_str.date()
+    if isinstance(date_str, date):
+        return date_str
     if isinstance(date_str, str):
         return datetime.strptime(date_str, "%Y-%m-%d").date()
     raise ValueError(f"Cannot parse date: {date_str}")

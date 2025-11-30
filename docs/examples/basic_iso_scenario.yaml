@@ -1,0 +1,28 @@
+# Basic ISO Scenario Example
+# This example demonstrates a simple ISO exercise and sale scenario
+
+equity:
+  type: ISO
+  grant_date: 2025-01-01
+  shares_granted: 10000
+  strike_price: 0.50
+  fmv_at_grant: 0.50
+
+vesting:
+  start_date: 2025-01-01
+  period_years: 4
+  cliff_years: 1
+  frequency: monthly
+
+scenario:
+  exercise_date: 2027-06-01
+  shares_to_exercise: 5000
+  sale_date: 2028-06-01
+  shares_to_sell: 5000
+  fmv_at_exercise: 5.00
+  fmv_at_sale: 10.00
+
+personal:
+  annual_income: 200000
+  filing_status: Single
+  deductions: 10000

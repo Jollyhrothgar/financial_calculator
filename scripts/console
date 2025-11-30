@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Console script - opens Python REPL with calculator pre-loaded
+
+set -e
+
+echo "🐍 Opening Python console with Financial Calculator..."
+echo ""
+echo "Available imports:"
+echo "  from financial_calculator.api import Calculator"
+echo "  from financial_calculator.scenarios.models import Scenario, EquityGrant, ..."
+echo "  from financial_calculator.scenarios.calculator import calculate_scenario"
+echo ""
+
+uv run python -i -c "
+from financial_calculator.api import Calculator
+from financial_calculator.scenarios.models import *
+from financial_calculator.scenarios.calculator import calculate_scenario, calculate_multiple_scenarios
+from financial_calculator.scenarios.templates import *
+from datetime import date
+
+print('✅ Calculator loaded!')
+print('')
+print('Quick start:')
+print('  calc = Calculator()')
+print('  # Create a scenario and use calc.calculate(scenario)')
+print('')
+"
+

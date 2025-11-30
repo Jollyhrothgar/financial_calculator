@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Calculate script - simplified interface for running calculations
+
+set -e
+
+# Default to interactive if no args
+if [ $# -eq 0 ]; then
+    echo "💡 No arguments provided. Running in interactive mode..."
+    echo "   Use './script/calculate <config.yaml>' to use a config file"
+    echo "   Or './script/interactive' for interactive mode"
+    echo ""
+    exec "$(dirname "$0")/interactive" "$@"
+fi
+
+# If first arg is a file, use it as config
+if [ -f "$1" ]; then
+    CONFIG_FILE="$1"
+    shift  # Remove config file from args
+    
+    echo "📊 Calculating from config: $CONFIG_FILE"
+    echo ""
+    uv run python main.py calculate --config "$CONFIG_FILE" "$@"
+else
+    echo "❌ Error: '$1' is not a file"
+    echo ""
+    echo "Usage:"
+    echo "  ./script/calculate <config.yaml>        - Use config file"
+    echo "  ./script/calculate                       - Interactive mode"
+    echo "  ./script/interactive                    - Interactive mode (explicit)"
+    exit 1
+fi
+

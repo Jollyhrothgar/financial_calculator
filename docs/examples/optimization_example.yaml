@@ -1,0 +1,46 @@
+# Optimization Example
+# Base scenario for finding optimal exercise/sale strategy
+
+base_scenario:
+  equity:
+    type: ISO
+    grant_date: 2025-01-01
+    shares_granted: 10000
+    strike_price: 0.50
+    fmv_at_grant: 0.50
+
+  vesting:
+    start_date: 2025-01-01
+    period_years: 4
+    cliff_years: 1
+    frequency: monthly
+
+  personal:
+    annual_income: 200000
+    filing_status: Single
+    deductions: 10000
+
+optimization:
+  objective: maximize_net_proceeds # or minimize_tax_burden
+  horizon_years: 5
+  method: grid_search
+
+constraints:
+  liquidity:
+    max_per_year: 50000
+    max_total: 200000
+
+  shares:
+    min_to_hold: 1000
+    max_to_exercise_per_year: 10000
+
+  dates:
+    exercise_dates: # Optional: fixed dates
+      - 2027-06-01
+      - 2028-06-01
+      - 2029-06-01
+    # sale_dates: any  # Allow any date
+
+  risk:
+    tolerance: moderate # conservative, moderate, aggressive
+

@@ -1,0 +1,35 @@
+# Early Bird Strategy with 83(b) Election
+# Early exercise at grant FMV with Section 83(b) election to start QSBS holding period
+
+equity:
+  type: ISO
+  grant_date: 2025-01-01
+  shares_granted: 10000
+  strike_price: 0.50
+  fmv_at_grant: 0.50
+
+vesting:
+  start_date: 2025-01-01
+  period_years: 4
+  cliff_years: 1
+  frequency: monthly
+
+scenario:
+  exercise_date: 2025-01-15 # Early exercise (within 30 days of grant)
+  shares_to_exercise: 10000 # Exercise all shares
+  sale_date: 2030-01-15 # Hold for 5+ years for QSBS eligibility
+  shares_to_sell: 10000
+  fmv_at_exercise: 0.50 # Same as grant FMV (no bargain element)
+  fmv_at_sale: 20.00 # Significant appreciation
+
+personal:
+  annual_income: 200000
+  filing_status: Single
+  deductions: 10000
+
+qsbs:
+  is_c_corp: true
+  gross_assets_under_50m: true
+  acquired_at_issuance: true
+  section_83b_election: true
+  section_83b_election_date: 2025-01-15
